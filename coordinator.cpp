@@ -1,29 +1,57 @@
-
-#include "Coordinator.h"
-
-// Default constructor
+#include "coordinator.h"
 Coordinator::Coordinator()
 {
 
 }
 
-// Add a shuttle to the DArray
 void Coordinator::addShuttle(const Shuttle& s)
 {
     shuttles.push_back(s);
 }
 
-// Handle a student's boarding request
-bool Coordinator::handleBoarding(const string shuttleId, Pass& pass)
+bool Coordinator::handleBoarding(const string shuttleId)
 {
-   for(int i=0;i<Shuttles.getsize;i++)
-   {
-shuttles.getElement(i)
-if(shuttles[i]==ShuttleID{
-pass.canborad;
+    for(int i = 0; i < shuttles.getSize(); i++)
+    {
+        Shuttle& currentShuttle = shuttles.getElement(i);
 
+        if(currentShuttle.getIdentifier() == shuttleId)
+        {
+            if(currentShuttle.hasSpace())
+            {
+                currentShuttle.addPassenger();
+                return true;
+            }
+        }
+    }
+
+    return false;
+}
+void Coordinator::displayShuttles() const
+{
+    for(int i = 0; i < shuttles.getSize(); i++)
+    {
+        const Shuttle& currentShuttle = shuttles.getElement(i);
+
+        int total = currentShuttle.getMaxCapacity();
+        int occupied = currentShuttle.getPassengerCount();
+        int available = total - occupied;
+
+        cout << "\n--------------------------\n";
+        cout << "Shuttle ID: " << currentShuttle.getIdentifier() << endl;
+        cout << "Total Seats: " << total << endl;
+        cout << "Occupied Seats: " << occupied << endl;
+        cout << "Available Seats: " << available << endl;
+
+        if(currentShuttle.hasSpace())
+            cout << "Boarding Status: Available" << endl;
+        else
+            cout << "Boarding Status: Full" << endl;
+    }
 }
 
-   }
-   return flase
-}
+
+
+
+   
+   
