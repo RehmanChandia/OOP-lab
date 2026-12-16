@@ -1,15 +1,11 @@
 
 #ifndef COORDINATOR_H
 #define COORDINATOR_H
-
 #include <iostream>
 #include <string>
 #include "DArray.h"
 #include "Shuttle.h"
-#include "Pass.h"
-
 using namespace std;
-
 class Coordinator
 {
 private:
@@ -20,7 +16,8 @@ public:
 
     void addShuttle(const Shuttle& s);
 
-    bool handleBoarding(const string shuttleId, Pass& pass);
+    bool handleBoarding(const string shuttleId);
+    void displayShuttles() const;
 };
 
 #endif
